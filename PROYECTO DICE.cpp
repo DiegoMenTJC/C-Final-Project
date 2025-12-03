@@ -611,6 +611,17 @@ int main() {
                 std::to_string(max_index) + "): ";
 
             int idx = readInt(prompt, 0, max_index);
+         
+            std::cout << "Are you sure you want to delete this transaction? (y,n)"; 
+            std::string confirm;
+            std::getline(std::cin, confirm);
+
+            if(confirm != 'y' && confirm != 'Y')
+            {
+             std::cout << "Deletion cancelled.\n";
+             pause();
+             break;
+            }
 
             if (!fm.deleteTransaction(idx)) {
                 std::cout << "Invalid index.\n";
@@ -698,3 +709,4 @@ int main() {
 
     return 0;
 }
+
